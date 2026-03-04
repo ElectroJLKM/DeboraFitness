@@ -21,6 +21,8 @@ int main(void){
     SetWindowMinSize(1152, 648);
     SetTargetFPS(60);
     StyleReload();
+
+    bool FullScreen = false;
     
     float Margen = 10.0f;
     float Grueso = 2.0f;    
@@ -31,7 +33,6 @@ int main(void){
         GuiConfig,
         GuiRecipes,
         GuiIngredients,
-
     };Menu MenuON = GuiMenu;
     
     ///
@@ -87,7 +88,6 @@ int main(void){
             GuiSetStyle(BUTTON,TEXT_COLOR_PRESSED,0xDEDEDEFF);
             GuiButton({RecIngredientsRight.x + Margen,h - Margen * 2 - 50,ButtonIngredientsWidth,50},"Eliminar");
 
-
             GuiSetStyle(BUTTON,TEXT_COLOR_NORMAL,0x393737FF);
             GuiSetStyle(BUTTON,BASE_COLOR_NORMAL,0x61E753FF);
             GuiSetStyle(BUTTON,BORDER_COLOR_FOCUSED,0xCAFFC4FF);
@@ -117,18 +117,22 @@ int main(void){
 
         if (MenuON == GuiConfig)
         {
-            if (IsWindowFullscreen()){
-                if (GuiButton({10, 10, 100, 100}, "No FullScreen")){
+            //Boton FullScreen
+            Rectangle CheckBox = {300, 100, 15, 15};
+
+            if (GuiCheckBox(CheckBox, "FullScreen", &FullScreen)){
+
+                if (FullScreen == true){
+                    SetWindowSize(GetMonitorWidth(GetCurrentMonitor()), GetMonitorHeight(GetCurrentMonitor()));
+                    ToggleFullscreen();
+                }
+                if (FullScreen == false){
                     ToggleFullscreen();
                     SetWindowSize(1280, 720);
                 }
             }
-            else {
-                if (GuiButton({10, 10, 100, 100}, "FullScreen")){
-                SetWindowSize(GetMonitorWidth(GetCurrentMonitor()), GetMonitorHeight(GetCurrentMonitor()));
-                ToggleFullscreen();
-            }
-        }
+
+            //
         }
 
         ///
